@@ -16,18 +16,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
-/**
- * AgroJava - Sistema Integrado do Agronegócio
- * SENAI-SP | Lógica de Programação e Algoritmos
- *
- * Base: RF01 a RF03 | Evolução 1 (Analytics): RF04 a RF07 | Evolução 2 (SmartFarm): RF08 a RF12
- *
- * Compilar: javac -encoding UTF-8 AgroJava.java
- * Executar: java -Dfile.encoding=UTF-8 AgroJava
- */
+
 public class AgroJava {
 
-    // ===================== CONSTANTES =====================
+
     static final int DIAS = 7;
     static final int LINHAS = 4;
     static final int COLUNAS = 4;
@@ -47,13 +39,13 @@ public class AgroJava {
     static final DateTimeFormatter FORMATO_DATA =
             DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
-    // ===================== DADOS EM MEMÓRIA =====================
+   
     static final Scanner entrada = new Scanner(System.in);
     static final double[] chuvas = new double[DIAS];          // RF01
     static final double[][] umidade = new double[LINHAS][COLUNAS]; // RF02
     static boolean umidadeCadastrada = false;
 
-    // ===================== MAIN / MENUS =====================
+ 
     public static void main(String[] args) {
         carregarMapaSalvo();
         int opcao;
@@ -98,7 +90,7 @@ public class AgroJava {
         else if (opcao == 2) cadastrarTalhoes();
     }
 
-    // ===================== RF01 / RF04 - CHUVAS =====================
+    // ===================== RF01 / RF04 =====================
     static void cadastrarChuvas() {
         System.out.println("\n--- Registro de Chuvas da Semana ---");
         String data = lerData("Data da semana (dd/MM/aaaa): ");
@@ -141,18 +133,18 @@ public class AgroJava {
         }
     }
 
-    /** Lê o CSV e devolve uma lista de {data, media, total}. */
+   
     static List<String[]> lerHistorico() {
         List<String[]> registros = new ArrayList<>();
         if (!Files.exists(ARQ_CHUVAS)) return registros;
 
         try (BufferedReader br = Files.newBufferedReader(ARQ_CHUVAS, StandardCharsets.UTF_8)) {
-            br.readLine(); // ignora o cabeçalho
+            br.readLine(); 
             String linha;
             while ((linha = br.readLine()) != null) {
                 if (linha.trim().isEmpty()) continue;
                 String[] c = linha.split(",");
-                if (c.length < 10) continue; // linha malformada
+                if (c.length < 10) continue; 
                 try {
                     Double.parseDouble(c[8]);
                     Double.parseDouble(c[9]);
@@ -167,7 +159,7 @@ public class AgroJava {
         return registros;
     }
 
-    // ===================== RF05 - CONSULTAR HISTÓRICO =====================
+    // ===================== RF05 =====================
     static void consultarHistoricoChuvas() {
         List<String[]> registros = lerHistorico();
         System.out.println("\n===== HISTÓRICO DE CHUVAS =====");
@@ -183,7 +175,7 @@ public class AgroJava {
         }
     }
 
-    // ===================== RF06 - SEMANA MAIS CHUVOSA =====================
+    // ===================== RF06 =====================
     static void exibirSemanaMaisChuvosa() {
         List<String[]> registros = lerHistorico();
         if (registros.isEmpty()) {
@@ -200,7 +192,7 @@ public class AgroJava {
         System.out.println(formatar(Double.parseDouble(maior[2])) + " mm");
     }
 
-    // ===================== RF07 - DASHBOARD CLIMÁTICO =====================
+    // ===================== RF07 =====================
     static void gerarDashboardClimatico() {
         System.out.print("\n" + montarDashboardClimatico());
     }
@@ -233,7 +225,7 @@ public class AgroJava {
         return sb.toString();
     }
 
-    // ===================== RF02 / RF08 - MAPA DE UMIDADE =====================
+    // ===================== RF02 / RF08 =====================
     static void cadastrarTalhoes() {
         System.out.println("\n--- Umidade do Solo (matriz " + LINHAS + "x" + COLUNAS + ") ---");
         for (int i = 0; i < LINHAS; i++) {
@@ -288,13 +280,13 @@ public class AgroJava {
         }
     }
 
-    /** Recarrega o último mapa salvo, para os relatórios funcionarem após reiniciar. */
+   
     static void carregarMapaSalvo() {
         if (!Files.exists(ARQ_MAPA)) return;
         double[][] lido = new double[LINHAS][COLUNAS];
         int contador = 0;
         try (BufferedReader br = Files.newBufferedReader(ARQ_MAPA, StandardCharsets.UTF_8)) {
-            br.readLine(); // cabeçalho
+            br.readLine(); 
             String linha;
             while ((linha = br.readLine()) != null && contador < LINHAS * COLUNAS) {
                 String[] c = linha.split(",");
@@ -303,7 +295,7 @@ public class AgroJava {
                 contador++;
             }
         } catch (IOException | NumberFormatException e) {
-            return; // arquivo corrompido: ignora e começa vazio
+            return; 
         }
         if (contador == LINHAS * COLUNAS) {
             for (int i = 0; i < LINHAS; i++) umidade[i] = lido[i];
@@ -311,7 +303,7 @@ public class AgroJava {
         }
     }
 
-    // ===================== RF09 - CLASSIFICAÇÃO =====================
+    // ===================== RF09 =====================
     static String classificar(double u) {
         if (u < LIMITE_CRITICO) return "Crítico";
         if (u <= LIMITE_ATENCAO) return "Atenção";
@@ -322,7 +314,7 @@ public class AgroJava {
         return !classificar(u).equals("Adequado");
     }
 
-    // ===================== RF03 / RF10 - ALERTAS =====================
+    // ===================== RF03 / RF10 =====================
     static void exibirAlertasIrrigacao() {
         if (!umidadeCadastrada) {
             System.out.println("\nCadastre a umidade dos talhões primeiro (opção 1 > 2).");
@@ -348,7 +340,7 @@ public class AgroJava {
         return sb.toString();
     }
 
-    // ===================== RF11 - RELATÓRIO GERENCIAL =====================
+    // ===================== RF11 =====================
     static void exibirRelatorioFazenda() {
         if (!umidadeCadastrada) {
             System.out.println("\nCadastre a umidade dos talhões primeiro (opção 1 > 2).");
@@ -395,7 +387,7 @@ public class AgroJava {
         return sb.toString();
     }
 
-    // ===================== RF12 - EXPORTAÇÃO =====================
+    // ===================== RF12 =====================
     static void exportarRelatorios() {
         if (!umidadeCadastrada) {
             System.out.println("\nCadastre a umidade dos talhões primeiro (opção 1 > 2).");
@@ -413,7 +405,7 @@ public class AgroJava {
         }
     }
 
-    // ===================== UTILITÁRIOS DE CÁLCULO =====================
+
     static double somar(double[] v) {
         double s = 0;
         for (double x : v) s += x;
@@ -432,7 +424,7 @@ public class AgroJava {
         return "" + (char) ('A' + linha) + (coluna + 1);
     }
 
-    /** Mostra inteiros sem casas decimais (10) e fracionários com uma casa (10.5). */
+
     static String formatar(double valor) {
         if (valor == Math.rint(valor)) return String.valueOf((long) valor);
         return String.format(Locale.US, "%.1f", valor);
@@ -442,7 +434,7 @@ public class AgroJava {
         return Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
     }
 
-    // ===================== UTILITÁRIOS DE ENTRADA =====================
+
     static int lerInteiro(String msg, int min, int max) {
         while (true) {
             System.out.print(msg);
@@ -450,7 +442,7 @@ public class AgroJava {
                 int v = Integer.parseInt(entrada.nextLine().trim());
                 if (v >= min && v <= max) return v;
             } catch (NumberFormatException e) {
-                // cai na mensagem abaixo
+            
             }
             System.out.println("Digite um número inteiro entre " + min + " e " + max + ".");
         }
@@ -463,7 +455,7 @@ public class AgroJava {
                 double v = Double.parseDouble(entrada.nextLine().trim().replace(',', '.'));
                 if (v >= min && v <= max) return v;
             } catch (NumberFormatException e) {
-                // cai na mensagem abaixo
+             
             }
             System.out.println("Digite um valor numérico entre " + formatar(min) + " e " + formatar(max) + ".");
         }
