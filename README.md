@@ -203,14 +203,7 @@ Conceitos Trabalhados
 •	Separação de responsabilidades
 •	Persistência de dados
 ________________________________________
-Estrutura sugerida de módulos
-menuPrincipal()
-cadastrarChuvas()
-salvarHistoricoChuvas()
-consultarHistoricoChuvas()
-gerarDashboardClimatico()
-cadastrarTalhoes()
-salvarMapaTalhoes()
+
 classificarTalhao()
 gerarRelatorioIrrigacao()
 gerarRelatorioGerencial()
